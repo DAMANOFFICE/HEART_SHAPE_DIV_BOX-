@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Heart Shapes 2026</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fce4ec;
+            margin: 0;
+            gap: 50px;
+            font-family: sans-serif;
+        }
+
+        /* Method 1: Classic Pseudo-elements */
+        .heart-classic {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: #e91e63;
+            transform: rotate(-45deg);
+            animation: beat 1.2s infinite;
+        }
+
+        .heart-classic::before,
+        .heart-classic::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: #e91e63;
+            border-radius: 50%;
+        }
+
+        .heart-classic::before {
+            top: -50px;
+            left: 0;
+        }
+
+        .heart-classic::after {
+            left: 50px;
+            top: 0;
+        }
+
+        /* Method 2: Modern 2026 Clip-Path Shape */
+        .heart-modern {
+            width: 150px;
+            aspect-ratio: 1;
+            background: #ff5252;
+            /* shape() is a modern CSS feature for defining paths directly */
+            clip-path: shape(
+                from 50% 91%, 
+                line to 90% 50%, 
+                arc to 50% 9% of 1%, 
+                arc to 10% 50% of 1%
+            );
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            20% { transform: scale(1.1) rotate(-45deg); }
+            40% { transform: scale(1) rotate(-45deg); }
+        }
+
+        .container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h3>Classic Method</h3>
+        <div class="heart-classic"></div>
+    </div>
+
+    <div class="container">
+        <h3>Modern Clip-Path</h3>
+        <div class="heart-modern"></div>
+    </div>
+
+</body>
+</html>
